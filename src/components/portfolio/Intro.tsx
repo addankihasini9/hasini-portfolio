@@ -9,17 +9,17 @@ const areas = [
 ];
 
 export const Intro = () => (
-  <section className="border-b border-border bg-secondary/20 py-20 md:py-28">
+  <section className="border-b border-border bg-secondary/20 py-16 md:py-24">
     <div className="mx-auto max-w-[1500px] px-6 md:px-12 lg:px-20">
-      <div className="mb-12 grid gap-5 md:grid-cols-[1fr_2fr] md:items-end md:gap-12">
+      <div className="mb-10 grid gap-4 md:mb-12 md:grid-cols-[1fr_2fr] md:items-end md:gap-12">
         <p className="text-xs font-semibold uppercase text-primary">01 / EXPERTISE</p>
-        <h2 className="font-display max-w-3xl text-4xl font-medium leading-tight md:text-6xl">Curiosity meets <em className="font-normal text-primary">execution.</em></h2>
+        <h2 className="font-display max-w-3xl text-3xl font-medium leading-tight sm:text-4xl md:text-6xl">Curiosity meets <em className="font-normal text-primary">execution.</em></h2>
       </div>
       <div className="grid border-t border-border sm:grid-cols-2 xl:grid-cols-4">
         {areas.map(({ title, desc, icon: Icon }, i) => (
-          <motion.div key={title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .08 }} className="border-b border-border py-8 pr-8 xl:border-b-0 xl:border-r xl:pl-7 first:pl-0 last:border-r-0">
-            <Icon className="mb-8 text-primary" size={27} strokeWidth={1.5} aria-hidden="true" />
-            <h3 className="mb-3 text-lg font-semibold">{title}</h3>
+          <motion.div key={title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="border-b border-border py-7 sm:px-6 sm:odd:pl-0 sm:odd:border-r xl:border-b-0 xl:border-r xl:px-7 xl:first:pl-0 xl:last:border-r-0">
+            <Icon className="mb-6 text-primary md:mb-8" size={27} strokeWidth={1.5} aria-hidden="true" />
+            <h3 className="mb-2.5 text-lg font-semibold">{title}</h3>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">{desc}</p>
           </motion.div>
         ))}

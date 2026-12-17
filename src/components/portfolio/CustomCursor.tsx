@@ -10,8 +10,13 @@ export const CustomCursor = () => {
   const [isHovering, setIsHovering] = useState(false);
   const [hoverText, setHoverText] = useState("");
   const [isVisible, setIsVisible] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+    if (!finePointer) return;
+    setEnabled(true);
+
     const onMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
@@ -51,9 +56,9 @@ export const CustomCursor = () => {
       window.removeEventListener('mouseover', onMouseOver);
       window.removeEventListener('mouseout', onMouseOut);
     };
-  }, [isVisible]);
+  }, [isVisible, mouseX, mouseY, outerX, outerY]);
 
-  if (typeof window !== 'undefined' && 'ontouchstart' in window) return null;
+  if (!enabled) return null;
 
   return (
     <AnimatePresence>

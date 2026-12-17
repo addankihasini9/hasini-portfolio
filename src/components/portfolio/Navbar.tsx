@@ -4,10 +4,9 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const navItems = [
-  { name: 'Home', href: '#home' },
+  { name: 'Intro', href: '#home' },
+  { name: 'Projects', href: '#projects' },
   { name: 'About', href: '#about' },
-  { name: 'Work', href: '#work' },
-  { name: 'Journey', href: '#journey' },
   { name: 'Skills', href: '#skills' },
   { name: 'Contact', href: '#contact' },
 ];
@@ -21,7 +20,7 @@ export const Navbar = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
       
-      const sections = ['home', 'about', 'work', 'journey', 'skills', 'contact'];
+      const sections = ['home', 'projects', 'about', 'skills', 'contact'];
       let currentSection = 'home';
       
       for (const section of sections) {
@@ -74,7 +73,7 @@ export const Navbar = () => {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className={`text-xs font-semibold uppercase transition-all duration-300 relative ${
+              className={`py-2 text-xs font-semibold uppercase transition-all duration-300 relative ${
                 activeSection === item.href.slice(1) ? 'text-primary' : 'text-muted-foreground hover:text-primary'
               }`}
             >
@@ -90,14 +89,14 @@ export const Navbar = () => {
           ))}
         </div>
 
-        <Button asChild size="sm" variant="outline" className="hidden lg:inline-flex border-primary/50 bg-background/20 text-primary hover:text-foreground">
+        <Button asChild size="sm" variant="outline" className="hidden lg:inline-flex min-h-[40px] border-primary/50 bg-background/20 px-4 text-primary hover:text-foreground">
           <a href="#contact" onClick={(e) => scrollToSection(e, '#contact')}>Let's talk <ArrowUpRight size={15} /></a>
         </Button>
         {/* Mobile Menu Toggle */}
         <div className="md:hidden">
           <Button variant="ghost" size="icon" aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-foreground"
+            className="h-11 w-11 text-foreground"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </Button>
@@ -114,13 +113,13 @@ export const Navbar = () => {
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
             className="absolute top-[76px] inset-x-0 md:hidden bg-background border-b border-border overflow-hidden"
           >
-            <div className="flex flex-col p-6 space-y-4">
+            <div className="flex flex-col p-6 space-y-2">
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
                   onClick={(e) => scrollToSection(e, item.href)}
-                  className="text-lg font-medium text-muted-foreground hover:text-primary"
+                  className="flex min-h-[44px] items-center text-base font-medium text-foreground/90 transition-colors hover:text-primary"
                 >
                   {item.name}
                 </a>

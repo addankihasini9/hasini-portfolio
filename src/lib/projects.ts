@@ -1,17 +1,15 @@
 import { db } from './firebase';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
-import { Project, projects as localProjects, milestones as staticMilestones } from '@/data/portfolio';
+import { Project, Milestone, projects as localProjects, milestones as staticMilestones } from '@/data/portfolio';
 
 
 export const PROJECTS_COLLECTION = 'projects';
 export const MILESTONES_COLLECTION = 'milestones';
 
 export const useMilestones = () => {
-  const [milestones, setMilestones] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const localMilestones = staticMilestones;
-
+  const [milestones, setMilestones] = useState<Milestone[]>(staticMilestones);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const milestonesRef = collection(db, MILESTONES_COLLECTION);
@@ -19,15 +17,15 @@ export const useMilestones = () => {
     
     const unsubscribe = onSnapshot(q, (snapshot) => {
       if (snapshot.empty) {
-        setMilestones(localMilestones);
+        setMilestones(staticMilestones);
       } else {
-        const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Milestone));
         setMilestones(data);
       }
       setLoading(false);
     }, (err) => {
       console.error("Milestones Firestore error:", err);
-      setMilestones(localMilestones);
+      setMilestones(staticMilestones);
       setLoading(false);
     });
 
@@ -39,10 +37,10 @@ export const useMilestones = () => {
 
 
 export const useProjects = () => {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [projects, setProjects] = useState<Project[]>(localProjects);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [usingFallback, setUsingFallback] = useState(false);
+  const [usingFallback, setUsingFallback] = useState(true);
 
   useEffect(() => {
     let unsubscribe: (() => void) | undefined;

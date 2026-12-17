@@ -38,14 +38,16 @@ export const ProjectModal = ({
             className="w-full max-w-5xl glass rounded-[2rem] overflow-hidden relative z-10 max-h-[90vh] overflow-y-auto"
           >
             <button
+              type="button"
               onClick={onClose}
-              className="absolute top-6 right-6 p-2 rounded-full bg-secondary hover:bg-secondary/80 z-20 transition-colors"
+              aria-label="Close project details"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 flex h-11 w-11 items-center justify-center rounded-full bg-secondary hover:bg-secondary/80 z-20 transition-colors"
             >
               <X size={20} />
             </button>
             
             <div className="grid md:grid-cols-2">
-              <div className="h-64 md:h-auto bg-secondary relative overflow-hidden min-h-[400px]">
+              <div className="h-64 md:h-auto bg-secondary relative overflow-hidden md:min-h-[400px]">
                 <ProjectImage 
                   src={project.image} 
                   alt={project.title} 
@@ -66,11 +68,11 @@ export const ProjectModal = ({
                 </p>
                 
                 {project.longDescription && (
-                  <div className="mb-8 p-6 glass border border-primary/10 rounded-2xl bg-primary/5 italic text-muted-foreground leading-relaxed relative">
-                    <div className="absolute top-0 left-6 -translate-y-1/2 px-3 py-0.5 bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-[0.2em] rounded-full border border-primary/20">
+                  <div className="mb-8 p-6 glass border border-primary/15 rounded-2xl bg-primary/5 italic text-foreground/85 leading-relaxed relative">
+                    <div className="inline-block mb-2 px-3 py-0.5 bg-primary/20 text-primary text-xs font-bold uppercase tracking-wider rounded-full border border-primary/25">
                       Deep Dive
                     </div>
-                    {project.longDescription}
+                    <p className="not-italic text-sm sm:text-base">{project.longDescription}</p>
                   </div>
                 )}
                 
@@ -94,13 +96,13 @@ export const ProjectModal = ({
                       onClick={(e) => {
                         console.log(`Navigating to Live Demo: ${project.liveUrl}`);
                       }}
-                      className="px-8 py-3 bg-primary text-primary-foreground rounded-full font-bold flex items-center gap-2 hover:shadow-[0_0_20px_rgba(var(--primary),0.3)] transition-all active:scale-95"
+                      className="min-h-[44px] px-6 py-3 bg-primary text-primary-foreground rounded-full font-bold inline-flex items-center gap-2 hover:shadow-[0_0_20px_rgba(var(--primary),0.3)] transition-all active:scale-95"
                     >
                       <ExternalLink size={20} /> Live Demo
                     </a>
                   )}
                   {project.githubUrl && (
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="px-8 py-3 border border-white/10 rounded-full font-bold flex items-center gap-2 hover:bg-white/5 transition-all active:scale-95">
+                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="min-h-[44px] px-6 py-3 border border-white/15 rounded-full font-bold inline-flex items-center gap-2 hover:bg-white/5 transition-all active:scale-95">
                       <GithubIcon size={20} /> GitHub
                     </a>
                   )}

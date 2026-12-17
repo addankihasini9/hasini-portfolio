@@ -266,5 +266,5 @@ export const resumeUrl = ''; // Empty string as requested for "coming soon"
 export const socialLinks = {
   github: 'https://github.com/HASINIAASHRITHA',
   linkedin: 'https://www.linkedin.com/in/hasini-addanki-70b236322/',
-  email: 'mailto:contact@hasini.addanki' // Placeholder email
+  email: 'mailto:hasiniaddanki16@gmail.com'
 };

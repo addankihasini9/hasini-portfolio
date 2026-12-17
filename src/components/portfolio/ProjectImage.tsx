@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getOptimizedCloudinaryUrl } from '@/lib/cloudinary';
 import assistantConcept from '@/assets/ai-assistant-concept.jpg';
@@ -20,18 +20,26 @@ export const ProjectImage: React.FC<ProjectImageProps> = ({
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
   
   // Use responsive widths for Cloudinary optimization
   const getResponsiveSrc = (w: number) => isSpecialAI ? assistantConcept : src ? getOptimizedCloudinaryUrl(src, w) : null;
 
   useEffect(() => {
-    setIsLoading(true);
     setHasError(false);
     
     if (!src && !isSpecialAI) {
       setIsLoading(false);
+      return;
     }
-  }, [src, alt]);
+
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setIsLoading(false);
+      return;
+    }
+
+    setIsLoading(true);
+  }, [src, alt, isSpecialAI]);
 
   const handleLoad = () => {
     setIsLoading(false);
@@ -64,7 +72,7 @@ export const ProjectImage: React.FC<ProjectImageProps> = ({
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12 translate-x-[-100%] animate-[shimmer_2s_infinite]" />
             <div className="flex flex-col items-center gap-3">
               <div className="w-8 h-8 rounded-full border-2 border-primary/20 border-t-primary animate-spin" />
-              <span className="text-[10px] font-bold text-primary/40 uppercase tracking-widest animate-pulse">
+              <span className="text-xs font-bold text-primary uppercase tracking-widest animate-pulse">
                 Loading...
               </span>
             </div>
@@ -75,6 +83,7 @@ export const ProjectImage: React.FC<ProjectImageProps> = ({
       {/* Real Screenshot with Responsive Sizes */}
       {!hasError && defaultSrc ? (
         <img
+          ref={imgRef}
           src={defaultSrc}
           srcSet={srcSet}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -84,20 +93,20 @@ export const ProjectImage: React.FC<ProjectImageProps> = ({
           onLoad={handleLoad}
           onError={handleError}
           className={`w-full h-full object-cover transition-all duration-1000 ease-out ${isLoading ? 'opacity-0 scale-110 blur-xl' : 'opacity-100 scale-100 blur-0'}`}
-          loading="lazy"
+          loading="eager"
         />
       ) : (
         /* Error/Missing Fallback */
         (
-          <div className="w-full h-full bg-secondary/30 flex flex-col items-center justify-center p-6 text-center space-y-3 z-10 border border-white/5">
-            <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-muted-foreground/30 ring-1 ring-white/10">
+          <div className="w-full h-full bg-secondary/40 flex flex-col items-center justify-center p-6 text-center space-y-3 z-10 border border-white/10">
+            <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-muted-foreground ring-1 ring-white/15">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
             </div>
             <div className="space-y-1">
-              <span className="text-[10px] font-bold text-primary/60 tracking-[0.2em] uppercase block">
-                {!src ? 'Screenshot not uploaded' : 'Load Error'}
+              <span className="text-xs font-semibold text-primary tracking-wider uppercase block">
+                {!src ? 'Preview unavailable' : 'Image unavailable'}
               </span>
-              <span className="text-xs font-medium text-muted-foreground/40 block max-w-[180px] truncate">
+              <span className="text-xs font-medium text-muted-foreground block max-w-[200px] truncate">
                 {alt}
               </span>
             </div>
