@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { motion, useSpring, useScroll } from 'framer-motion';
+import { motion, useSpring, useScroll, MotionConfig } from 'framer-motion';
 import { CustomCursor } from '@/components/portfolio/CustomCursor';
 import { Navbar } from '@/components/portfolio/Navbar';
 import { Hero } from '@/components/portfolio/Hero';
@@ -25,19 +25,21 @@ export const Route = createFileRoute('/')({
 
 function PortfolioIndex() {
   return (
-    <main className="bg-background text-foreground dark min-h-screen selection:bg-primary/30 font-sans antialiased relative overflow-x-clip">
-      <motion.div className="fixed top-0 left-0 right-0 h-[2px] bg-primary origin-left z-[60]" style={{ scaleX: useSpring(useScroll().scrollYProgress, { stiffness: 100, damping: 30 }) }} />
-      <div className="relative z-10">
-        <CustomCursor />
-        <Navbar />
+    <MotionConfig reducedMotion="user">
+      <main className="bg-background text-foreground dark min-h-screen selection:bg-primary/30 font-sans antialiased relative overflow-x-clip">
+        <motion.div className="fixed top-0 left-0 right-0 h-[2px] bg-primary origin-left z-[60]" style={{ scaleX: useSpring(useScroll().scrollYProgress, { stiffness: 100, damping: 30 }) }} />
+        <div className="relative z-10">
+          <CustomCursor />
+          <Navbar />
 
-        <Hero />
-        <Intro />
-        <Projects />
-        <About />
-        <Skills />
-        <Contact />
-      </div>
-    </main>
+          <Hero />
+          <Intro />
+          <Projects />
+          <About />
+          <Skills />
+          <Contact />
+        </div>
+      </main>
+    </MotionConfig>
   );
 }

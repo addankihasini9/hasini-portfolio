@@ -83,8 +83,8 @@ const ProjectCard = ({
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
       data-cursor-text="View"
-      className={`glass rounded-2xl p-5 sm:p-6 group hover:border-primary/50 transition-all duration-300 relative overflow-hidden h-full flex flex-col cursor-pointer active:scale-[0.99] hover:shadow-[0_0_40px_rgba(var(--primary),0.1)] ${
-        highlighted ? 'border-primary/30 bg-primary/[0.03]' : ''
+      className={`glass rounded-2xl p-5 sm:p-6 group hover:border-primary/50 motion-safe:hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden h-full flex flex-col cursor-pointer active:scale-[0.99] hover:shadow-[0_18px_40px_-15px_rgba(0,0,0,0.55)] ${
+        highlighted ? 'border-primary/35 bg-primary/[0.04]' : ''
       }`}
     >
       <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-accent/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
@@ -113,7 +113,7 @@ const ProjectCard = ({
             {project.year} · {project.category}
           </span>
           {isInProgress && (
-            <span className="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary text-xs font-semibold border border-primary/30">
+            <span className="px-2.5 py-0.5 rounded-full bg-accent/15 text-accent text-xs font-semibold border border-accent/35">
               In Progress
             </span>
           )}
@@ -235,12 +235,18 @@ export const Projects = () => {
       : remainingProjects.filter((p) => p.year?.trim() === activeFilter);
 
   return (
-    <section id="projects" className="py-20 md:py-24 scroll-mt-20">
+    <section id="projects" className="py-20 md:py-24 bg-background scroll-mt-20">
       <div className="mx-auto max-w-[1500px] px-6 md:px-12 lg:px-20">
         {/* Highlighted Best Projects */}
-        <div className="mb-12 max-w-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.55 }}
+          className="mb-12 max-w-2xl"
+        >
           <p className="text-xs font-semibold text-primary uppercase tracking-[0.25em] mb-3">
-            02 / SELECTED PROJECTS
+            02 <span className="text-accent">/</span> SELECTED PROJECTS
           </p>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight mb-4">
             Best work to start with.
@@ -248,7 +254,7 @@ export const Projects = () => {
           <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
             My top three deployed projects across AI systems and interactive web engineering.
           </p>
-        </div>
+        </motion.div>
 
         {loading ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-stretch mb-20">
@@ -293,7 +299,7 @@ export const Projects = () => {
                       className={`min-h-[44px] px-5 py-2 rounded-full transition-all duration-300 font-bold text-xs uppercase tracking-wider ${
                         activeFilter === c
                           ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20'
-                          : 'bg-secondary hover:bg-secondary/80 text-foreground/80'
+                          : 'bg-secondary hover:bg-secondary/80 text-foreground'
                       }`}
                     >
                       {c}

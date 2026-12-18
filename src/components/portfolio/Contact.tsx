@@ -117,23 +117,23 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-24 scroll-mt-20 overflow-x-clip">
+    <section id="contact" className="py-20 md:py-24 bg-surface-alt scroll-mt-20 overflow-x-clip">
       <div className="mx-auto max-w-[1500px] px-6 md:px-12 lg:px-20">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7 }}
-          className="glass p-6 sm:p-10 md:p-14 lg:p-16 rounded-3xl md:rounded-[2.5rem] relative overflow-hidden border border-white/10"
+          className="glass p-6 sm:p-10 md:p-14 lg:p-16 rounded-3xl md:rounded-[2.5rem] relative overflow-hidden border border-border"
         >
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <div>
               <p className="text-xs font-bold text-primary uppercase tracking-[0.25em] mb-4">
-                05 / CONTACT
+                05 <span className="text-accent">/</span> CONTACT
               </p>
               <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-medium mb-6 tracking-tight leading-[1.08]">
                 Have an idea? <br />
-                Let's <span className="text-primary italic">build it.</span>
+                Let's <span className="text-accent italic">build it.</span>
               </h2>
               <p className="text-base sm:text-lg text-muted-foreground mb-8 leading-relaxed max-w-lg">
                 Open to internship opportunities, collaborative AI/data projects, and web engineering roles.
@@ -167,7 +167,7 @@ export const Contact = () => {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="GitHub"
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-white/10 bg-white/5 text-foreground/85 hover:text-primary hover:border-primary/40 transition-colors"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border bg-secondary/70 text-foreground hover:text-primary hover:border-primary/40 transition-colors"
                   >
                     <GithubIcon size={22} />
                   </a>
@@ -176,13 +176,13 @@ export const Contact = () => {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="LinkedIn"
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-white/10 bg-white/5 text-foreground/85 hover:text-primary hover:border-primary/40 transition-colors"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border bg-secondary/70 text-foreground hover:text-primary hover:border-primary/40 transition-colors"
                   >
                     <LinkedinIcon size={22} />
                   </a>
                   <a
                     href={socialLinks.email}
-                    className="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-foreground/85 hover:text-primary transition-colors break-all"
+                    className="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-foreground hover:text-primary transition-colors break-all"
                   >
                     {CONTACT_EMAIL}
                   </a>

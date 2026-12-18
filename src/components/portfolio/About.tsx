@@ -11,7 +11,7 @@ export const About = () => {
   const yearsOfGrowth = milestones.length || 3;
 
   return (
-    <section id="about" className="py-20 md:py-24 relative overflow-x-clip border-t border-border bg-secondary/10 scroll-mt-20">
+    <section id="about" className="py-20 md:py-24 relative overflow-x-clip border-y border-border bg-surface-alt scroll-mt-20">
       <div className="mx-auto max-w-[1500px] px-6 md:px-12 lg:px-20 relative z-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16 items-start">
           {/* Bio & Real Counters */}
@@ -23,7 +23,7 @@ export const About = () => {
             className="lg:col-span-7"
           >
             <p className="text-xs font-semibold text-primary uppercase tracking-[0.25em] mb-4">
-              03 / ABOUT ME
+              03 <span className="text-accent">/</span> ABOUT ME
             </p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-medium tracking-tight mb-8 leading-[1.08]">
               Bridging Human Intuition with <span className="text-primary italic">Artificial Intelligence.</span>
@@ -95,9 +95,9 @@ export const About = () => {
             </div>
 
             <div className="glass rounded-3xl p-6 sm:p-8 border border-white/10">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/25 mb-4">
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/15 border border-accent/35 mb-4">
+                <span className="w-2 h-2 rounded-full bg-accent motion-safe:animate-pulse" />
+                <span className="text-xs font-semibold text-accent uppercase tracking-wider">
                   Currently Exploring
                 </span>
               </div>
@@ -130,16 +130,20 @@ export const About = () => {
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {milestones.map((m) => (
-              <div
+            {milestones.map((m, idx) => (
+              <motion.div
                 key={m.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
                 className={`glass rounded-2xl p-6 border transition-colors ${
                   m.active
-                    ? 'border-primary/40 bg-primary/[0.04]'
-                    : 'border-white/10 hover:border-white/20'
+                    ? 'border-primary/40 bg-primary/[0.05]'
+                    : 'border-border hover:border-primary/30'
                 }`}
               >
-                <p className="text-xs font-bold text-primary uppercase tracking-wider mb-2">
+                <p className={`text-xs font-bold uppercase tracking-wider mb-2 ${m.active ? 'text-accent' : 'text-primary'}`}>
                   {m.year}
                 </p>
                 <h4 className="text-xl font-bold mb-3">{m.title}</h4>
@@ -150,13 +154,13 @@ export const About = () => {
                   {m.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2.5 py-1 rounded-md bg-secondary text-xs font-medium text-foreground/85 border border-border"
+                      className="px-2.5 py-1 rounded-md bg-secondary text-xs font-medium text-foreground/95 border border-border"
                     >
                       {skill}
                     </span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

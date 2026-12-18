@@ -60,7 +60,7 @@ export const Navbar = () => {
           animate={{ opacity: 1, x: 0 }}
           className="font-display shrink-0 text-xl font-semibold"
         >
-          <a href="#home" onClick={(e) => scrollToSection(e, '#home')}>Hasini<span className="text-primary">.</span></a>
+          <a href="#home" onClick={(e) => scrollToSection(e, '#home')}>Hasini<span className="text-accent">.</span></a>
         </motion.div>
 
         {/* Desktop Nav */}
