@@ -73,7 +73,7 @@ export const Navbar = () => {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className={`py-2 text-xs font-semibold uppercase transition-all duration-300 relative ${
+              className={`inline-flex min-h-[44px] items-center text-xs font-semibold uppercase transition-all duration-300 relative ${
                 activeSection === item.href.slice(1) ? 'text-primary' : 'text-muted-foreground hover:text-primary'
               }`}
             >
@@ -81,7 +81,7 @@ export const Navbar = () => {
               {activeSection === item.href.slice(1) && (
                 <motion.div
                   layoutId="activeNav"
-                  className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary"
+                  className="absolute bottom-1 left-0 right-0 h-0.5 bg-primary"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
@@ -89,7 +89,7 @@ export const Navbar = () => {
           ))}
         </div>
 
-        <Button asChild size="sm" variant="outline" className="hidden lg:inline-flex min-h-[40px] border-primary/50 bg-background/20 px-4 text-primary hover:text-foreground">
+        <Button asChild size="sm" variant="outline" className="hidden lg:inline-flex min-h-[44px] border-primary/50 bg-background/20 px-4 text-primary hover:text-foreground">
           <a href="#contact" onClick={(e) => scrollToSection(e, '#contact')}>Let's talk <ArrowUpRight size={15} /></a>
         </Button>
         {/* Mobile Menu Toggle */}
@@ -119,11 +119,20 @@ export const Navbar = () => {
                   key={item.name}
                   href={item.href}
                   onClick={(e) => scrollToSection(e, item.href)}
-                  className="flex min-h-[44px] items-center text-base font-medium text-foreground/90 transition-colors hover:text-primary"
+                  className={`flex min-h-[44px] items-center text-base font-medium transition-colors hover:text-primary ${
+                    activeSection === item.href.slice(1) ? 'text-primary' : 'text-foreground/90'
+                  }`}
                 >
                   {item.name}
                 </a>
               ))}
+              <div className="pt-2">
+                <Button asChild className="w-full min-h-[44px] font-semibold">
+                  <a href="#contact" onClick={(e) => scrollToSection(e, '#contact')}>
+                    Let's talk <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </Button>
+              </div>
             </div>
           </motion.div>
         )}

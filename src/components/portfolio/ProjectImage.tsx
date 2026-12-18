@@ -33,8 +33,13 @@ export const ProjectImage: React.FC<ProjectImageProps> = ({
       return;
     }
 
-    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
-      setIsLoading(false);
+    if (imgRef.current?.complete) {
+      if (imgRef.current.naturalWidth > 0) {
+        setIsLoading(false);
+      } else {
+        setHasError(true);
+        setIsLoading(false);
+      }
       return;
     }
 
@@ -98,16 +103,20 @@ export const ProjectImage: React.FC<ProjectImageProps> = ({
       ) : (
         /* Error/Missing Fallback */
         (
-          <div className="w-full h-full bg-secondary/40 flex flex-col items-center justify-center p-6 text-center space-y-3 z-10 border border-white/10">
-            <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-muted-foreground ring-1 ring-white/15">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <div
+            role="img"
+            aria-label={alt}
+            className="w-full h-full bg-secondary/40 flex flex-col items-center justify-center p-6 text-center space-y-2.5 z-10 border border-white/10"
+          >
+            <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-muted-foreground ring-1 ring-white/15">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
             </div>
             <div className="space-y-1">
               <span className="text-xs font-semibold text-primary tracking-wider uppercase block">
-                {!src ? 'Preview unavailable' : 'Image unavailable'}
+                {!src ? 'Screenshot to confirm' : 'Image unavailable'}
               </span>
-              <span className="text-xs font-medium text-muted-foreground block max-w-[200px] truncate">
-                {alt}
+              <span className="text-xs font-medium text-muted-foreground block max-w-[220px] truncate">
+                {alt} · {fallbackText}
               </span>
             </div>
           </div>

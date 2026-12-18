@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Project } from '@/data/portfolio';
+import { useState, useEffect } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { Project, getProjectRepoUrl, isRepoToConfirm } from '@/data/portfolio';
 import { ExternalLink } from 'lucide-react';
 import { ProjectModal } from './ProjectModal';
 import { useProjects } from '@/lib/projects';
@@ -47,30 +47,38 @@ const ProjectCard = ({
   const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['4deg', '-4deg']);
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-4deg', '4deg']);
 
+  const [canTilt, setCanTilt] = useState(false);
+
+  useEffect(() => {
+    setCanTilt(window.matchMedia('(pointer: fine)').matches);
+  }, []);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!canTilt) return;
     const rect = e.currentTarget.getBoundingClientRect();
     x.set((e.clientX - rect.left) / rect.width - 0.5);
     y.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
   const handleMouseLeave = () => {
+    if (!canTilt) return;
     x.set(0);
     y.set(0);
   };
 
   const hasValidLiveUrl =
     Boolean(project.liveUrl) && project.liveUrl !== 'https://ai-assistant-preview.vercel.app';
+  const repoUrl = getProjectRepoUrl(project.githubUrl);
+  const repoPending = isRepoToConfirm(project.githubUrl);
   const isInProgress = project.id === 'ai-assistant' || project.description.includes('[IN PROGRESS]');
   const cleanDescription = project.description.replace(/^\[IN PROGRESS\]\s*/i, '');
 
   return (
     <motion.article
-      layout="position"
-      initial={{ opacity: 0, scale: 0.97, y: 16 }}
+      initial={{ opacity: 0, scale: 0.97, y: 12 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.97, y: 12 }}
-      transition={{ duration: 0.3 }}
-      style={{ rotateX, rotateY, transformStyle: 'preserve-3d', perspective: 1000 }}
+      transition={{ duration: 0.25 }}
+      style={canTilt ? { rotateX, rotateY, transformStyle: 'preserve-3d', perspective: 1000 } : {}}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
@@ -81,8 +89,8 @@ const ProjectCard = ({
     >
       <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-accent/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
       <div
-        className="mb-5 h-48 sm:h-52 bg-secondary rounded-xl overflow-hidden relative border border-white/10"
-        style={{ transform: 'translateZ(16px)' }}
+        className="mb-5 aspect-[16/10] bg-secondary rounded-xl overflow-hidden relative border border-white/10"
+        style={canTilt ? { transform: 'translateZ(16px)' } : {}}
       >
         <div className="absolute top-0 left-0 right-0 h-6 bg-white/10 flex items-center px-3 gap-1.5 z-10 border-b border-white/10">
           <div className="w-2 h-2 rounded-full bg-red-500/70" />
@@ -99,7 +107,7 @@ const ProjectCard = ({
         </div>
       </div>
 
-      <div style={{ transform: 'translateZ(24px)' }} className="flex flex-col flex-grow">
+      <div style={canTilt ? { transform: 'translateZ(24px)' } : {}} className="flex flex-col flex-grow">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <span className="text-xs font-semibold text-primary uppercase tracking-wider">
             {project.year} · {project.category}
@@ -116,12 +124,19 @@ const ProjectCard = ({
         </h4>
 
         <p
-          className={`text-muted-foreground text-sm mb-5 leading-relaxed ${
-            highlighted ? 'line-clamp-2' : 'line-clamp-3'
+          className={`text-muted-foreground text-sm mb-4 leading-relaxed ${
+            highlighted ? 'line-clamp-1' : 'line-clamp-3'
           }`}
         >
           {cleanDescription}
         </p>
+
+        {project.role && (
+          <p className="text-xs text-muted-foreground mb-4">
+            <span className="font-semibold text-foreground/85">Role:</span>{' '}
+            <span>{project.role}</span>
+          </p>
+        )}
 
         <div className="flex flex-wrap gap-2 mb-6 mt-auto">
           {project.technologies?.slice(0, 4).map((tech) => (
@@ -136,7 +151,7 @@ const ProjectCard = ({
 
         <div className="pt-4 border-t border-white/10 group-hover:border-primary/25 transition-colors">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 relative z-10" onClick={(e) => e.stopPropagation()}>
+            <div className="flex flex-wrap items-center gap-2 relative z-10" onClick={(e) => e.stopPropagation()}>
               {hasValidLiveUrl && (
                 <a
                   href={project.liveUrl}
@@ -146,12 +161,12 @@ const ProjectCard = ({
                   aria-label={`Live demo for ${project.title}`}
                 >
                   <ExternalLink size={16} aria-hidden="true" />
-                  <span>Demo</span>
+                  <span>Live Demo</span>
                 </a>
               )}
-              {project.githubUrl && (
+              {repoUrl ? (
                 <a
-                  href={project.githubUrl}
+                  href={repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 glass rounded-lg text-xs font-semibold text-foreground/90 hover:text-primary hover:border-primary/40 transition-all"
@@ -160,6 +175,16 @@ const ProjectCard = ({
                   <GithubIcon size={16} />
                   <span>GitHub</span>
                 </a>
+              ) : (
+                repoPending && (
+                  <span
+                    className="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 rounded-lg border border-border bg-secondary/50 text-xs font-medium text-muted-foreground"
+                    title="GitHub repository URL to confirm"
+                  >
+                    <GithubIcon size={16} />
+                    <span>GitHub · To confirm</span>
+                  </span>
+                )
               )}
             </div>
 
@@ -278,16 +303,20 @@ export const Projects = () => {
               )}
             </div>
 
-            <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-stretch">
-              <AnimatePresence mode="sync" initial={false}>
-                {filteredRemaining.map((project) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    onClick={() => setSelectedProject(project)}
-                  />
-                ))}
-              </AnimatePresence>
+            <motion.div
+              key={activeFilter}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22 }}
+              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-stretch"
+            >
+              {filteredRemaining.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  onClick={() => setSelectedProject(project)}
+                />
+              ))}
             </motion.div>
           </div>
         )}

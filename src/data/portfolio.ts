@@ -1,5 +1,5 @@
-export type ProjectCategory = 'Web Foundations' | 'Advanced Projects' | 'AI & Real-World Systems';
-export type ProjectYear = '1st Year' | '2nd Year' | '3rd Year';
+export type ProjectCategory = string;
+export type ProjectYear = '1st Year' | '2nd Year' | '3rd Year' | string;
 
 export interface Project {
   id: string;
@@ -8,6 +8,10 @@ export interface Project {
   category: ProjectCategory;
   description: string;
   technologies: string[];
+  role?: string;
+  problem?: string;
+  solution?: string;
+  features?: string[];
   image?: string | null | undefined;
   liveUrl?: string;
   githubUrl?: string;
@@ -28,6 +32,53 @@ export interface Milestone {
 
 
 export const projects: Project[] = [
+  // 3rd Year - Selected Projects (#1 & #2)
+  {
+    id: 'medsupply-early-warning',
+    title: 'MedSupply Early Warning',
+    year: '3rd Year',
+    category: 'AI / Healthcare / Supply Chain',
+    description: 'Medicine inventory dashboard that forecasts stockouts, flags expiry risk (FEFO), suggests transfers and supports what-if demand and lead-time scenarios.',
+    longDescription: 'Medicine inventory dashboard built on simulated data and explainable heuristics to forecast stockouts, flag FEFO expiry risk, suggest stock transfers for human approval, and test what-if demand and supplier lead-time scenarios.',
+    problem: 'Pharmacy and medical supply teams risk stockouts and expired stock when demand or supplier lead times shift unexpectedly.',
+    solution: 'Uses simulated inventory data and explainable heuristics (without external AI APIs or clinical claims) to surface early stockout warnings, FEFO expiry priorities, transfer recommendations for human approval, and what-if scenario controls.',
+    features: [
+      'Stockout forecasting from simulated demand & lead times',
+      'FEFO expiry risk flagging',
+      'Transfer suggestions for human approval',
+      'What-if demand and lead-time scenario testing'
+    ],
+    technologies: ['React 19', 'TypeScript', 'Vite', 'TanStack Start', 'Tailwind CSS 4', 'Recharts', 'Lucide React', 'Vitest'],
+    role: 'To confirm',
+    image: undefined, // Screenshot to confirm (supply 16:10 capture of live app)
+    liveUrl: 'https://medstock-early-warning.vercel.app/',
+    githubUrl: 'To confirm',
+    featured: true,
+    order: 300
+  },
+  {
+    id: 'campus-air-quality',
+    title: 'Campus Air Quality Monitoring',
+    year: '3rd Year',
+    category: 'IoT / Smart Campus',
+    description: 'Dashboard for the KIET SmartCity Lab showing AQI, PM2.5, PM10, temperature, humidity, noise and sensor nodes.',
+    longDescription: 'SmartCity Lab monitoring dashboard built with Next.js, TypeScript, and Prisma/PostgreSQL to display campus sensor node status, AQI, PM2.5, PM10, temperature, humidity, CO2/noise metrics, 24-hour trends, and alert acknowledgements.',
+    problem: 'Environmental readings across multiple campus locations need centralized visibility for trends, node health, and threshold alerts.',
+    solution: 'Combines Next.js App Router APIs, Prisma with PostgreSQL, Recharts trend charts, React Three Fiber 3D campus views, ThingSpeak channel ingestion, and demo mode seed data.',
+    features: [
+      'Campus AQI, PM2.5, PM10, temperature, humidity & node views',
+      '24-hour historical trend charts and summary metrics',
+      '3D campus sensor map and node detail pages',
+      'Alerts panel with ThingSpeak live mode & demo mode'
+    ],
+    technologies: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Tailwind CSS', 'Recharts', 'Three.js', 'Firebase'],
+    role: 'To confirm',
+    image: undefined, // Screenshot to confirm (supply 16:10 capture of live app)
+    liveUrl: 'https://air.kietscl.tech/',
+    githubUrl: 'https://github.com/HASINIAASHRITHA/air-quality-monitor',
+    featured: true,
+    order: 200
+  },
   // 3rd Year - Featured
   {
     id: 'warehouse-copilot',
@@ -38,7 +89,6 @@ export const projects: Project[] = [
     technologies: ['AI', 'Warehouse Management', 'Decision Support', 'Data Analysis'],
     image: 'https://res.cloudinary.com/dopo6gjfq/image/upload/v1787200120/warehouse-copilot_1787200119.png',
     liveUrl: 'https://warehousecopilot.vercel.app',
-    githubUrl: 'https://github.com/HASINIAASHRITHA',
     featured: true,
     longDescription: "Warehouse Copilot is a sophisticated AI-driven platform that optimizes logistics operations. It provides real-time insights into inventory flow and uses predictive modeling to prevent bottlenecks, significantly improving overall warehouse efficiency."
   },
@@ -51,7 +101,6 @@ export const projects: Project[] = [
     technologies: ['AI', 'Machine Learning', 'Smart Manufacturing', 'Decision Support'],
     image: 'https://res.cloudinary.com/dopo6gjfq/image/upload/v1787200120/factory-copilot_1787200120.png',
     liveUrl: 'https://factory-copilot-1.vercel.app',
-    githubUrl: 'https://github.com/HASINIAASHRITHA',
     featured: true,
     longDescription: "Factory Copilot serves as an intelligent manufacturing assistant, bridging the gap between raw industrial data and actionable decisions. It monitors production health and provides predictive maintenance alerts to minimize downtime."
   },
@@ -63,9 +112,30 @@ export const projects: Project[] = [
     description: '[IN PROGRESS] An AI-powered conversational application currently in development.',
     technologies: ['AI', 'NLP', 'React', 'In Development'],
     // Concept visual is provided by ProjectImage while this project is in development.
-    githubUrl: 'https://github.com/HASINIAASHRITHA',
     featured: true,
     longDescription: "Status: Currently Working On. This AI-powered interface is currently under active development. Once complete, it will provide an intelligent environment for natural language interactions, trained to handle complex queries with context-aware responses."
+  },
+  {
+    id: 'wadhwani',
+    title: 'Wadhwani',
+    year: '3rd Year',
+    category: 'Web App / Concept (To confirm)',
+    description: 'Responsive CustomerConnect product landing and prototype dashboard showcasing AI-assisted customer feedback analysis and business insights.',
+    longDescription: 'A responsive React and Vite landing experience for CustomerConnect that walks small businesses through collecting scattered customer feedback, viewing sample sentiment and trend insights, and testing a prototype contact flow.',
+    problem: 'Small and early-stage businesses collect customer feedback across scattered channels, making it slow to spot recurring needs and trends.',
+    solution: 'Presents a structured 4-step workflow, sample feedback-to-insight cards, and a sample AI dashboard preview in a responsive React interface.',
+    features: [
+      'Sample CustomerConnect AI dashboard preview',
+      '4-step feedback-to-insight workflow overview',
+      'Sample feedback sentiment & trend demonstration',
+      'Responsive navigation and prototype contact form'
+    ],
+    technologies: ['React', 'Vite', 'JavaScript', 'CSS'],
+    role: 'To confirm',
+    image: undefined, // Screenshot to confirm (supply 16:10 capture of live app)
+    liveUrl: 'https://wadhwani-zeta.vercel.app/',
+    githubUrl: 'https://github.com/addankihasini9/wadhwani',
+    order: 10
   },
   {
     id: 'atomic-dreamscape',
@@ -76,7 +146,6 @@ export const projects: Project[] = [
     technologies: ['Three.js', 'React', '3D Modeling', 'Animations'],
     image: 'https://res.cloudinary.com/dopo6gjfq/image/upload/v1787200122/atomic-dreamscape_1787200122.png',
     liveUrl: 'https://atomic-dreamscape.vercel.app',
-    githubUrl: 'https://github.com/HASINIAASHRITHA',
     featured: true,
     longDescription: "Atomic Dreamscape pushes the boundaries of web-based 3D experiences. Using Three.js, it creates a reactive, atomic-themed simulation of the solar system, allowing users to explore celestial bodies with high-fidelity performance."
   },
@@ -267,4 +336,17 @@ export const socialLinks = {
   github: 'https://github.com/HASINIAASHRITHA',
   linkedin: 'https://www.linkedin.com/in/hasini-addanki-70b236322/',
   email: 'mailto:hasiniaddanki16@gmail.com'
+};
+
+/** Returns true when a project's GitHub URL is still marked as pending confirmation. */
+export const isRepoToConfirm = (githubUrl?: string): boolean =>
+  githubUrl?.trim().toLowerCase() === 'to confirm';
+
+/** Returns a direct repository URL, or undefined if missing, to confirm, or pointing only to the profile root. */
+export const getProjectRepoUrl = (githubUrl?: string): string | undefined => {
+  const trimmed = githubUrl?.trim();
+  if (!trimmed || isRepoToConfirm(trimmed)) return undefined;
+  const normalized = trimmed.replace(/\/+$/, '').toLowerCase();
+  const profileNormalized = socialLinks.github.replace(/\/+$/, '').toLowerCase();
+  return normalized === profileNormalized ? undefined : trimmed;
 };

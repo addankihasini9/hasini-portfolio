@@ -51,6 +51,14 @@ export const Contact = () => {
       return;
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      const msg = 'Please enter a valid email address before sending.';
+      setStatus('error');
+      setStatusMessage(msg);
+      toast.error(msg);
+      return;
+    }
+
     setStatus('sending');
     setStatusMessage('Sending your message...');
 
@@ -199,7 +207,7 @@ export const Contact = () => {
                       value={formData.name}
                       disabled={isSubmitting}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-primary outline-none transition-all text-foreground placeholder:text-muted-foreground/70 disabled:opacity-60"
+                      className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-primary outline-none transition-all text-foreground placeholder:text-muted-foreground disabled:opacity-60"
                       required
                     />
                   </div>
@@ -217,7 +225,7 @@ export const Contact = () => {
                       value={formData.email}
                       disabled={isSubmitting}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-primary outline-none transition-all text-foreground placeholder:text-muted-foreground/70 disabled:opacity-60"
+                      className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-primary outline-none transition-all text-foreground placeholder:text-muted-foreground disabled:opacity-60"
                       required
                     />
                   </div>
@@ -237,7 +245,7 @@ export const Contact = () => {
                     value={formData.message}
                     disabled={isSubmitting}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-primary outline-none transition-all resize-y text-foreground placeholder:text-muted-foreground/70 disabled:opacity-60"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-primary outline-none transition-all resize-y text-foreground placeholder:text-muted-foreground disabled:opacity-60"
                     required
                   />
                 </div>

@@ -129,7 +129,7 @@ export const About = () => {
             </h3>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {milestones.map((m) => (
               <div
                 key={m.id}
@@ -150,7 +150,7 @@ export const About = () => {
                   {m.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2.5 py-1 rounded-md bg-secondary text-xs font-medium text-foreground/85 border border-white/5"
+                      className="px-2.5 py-1 rounded-md bg-secondary text-xs font-medium text-foreground/85 border border-border"
                     >
                       {skill}
                     </span>

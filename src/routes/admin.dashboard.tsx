@@ -73,7 +73,7 @@ function AdminDashboard() {
 
   const handleOpenAdd = () => {
     setEditingItem(activeTab === 'projects' 
-      ? { title: '', year: '3rd Year', category: 'AI & Real-World Systems', description: '', technologies: [], image: '', liveUrl: '', githubUrl: '', featured: false } 
+      ? { title: '', year: '3rd Year', category: 'AI & Real-World Systems', role: '', description: '', longDescription: '', problem: '', solution: '', features: [], technologies: [], image: '', liveUrl: '', githubUrl: '', featured: false } 
       : { year: '', title: '', skills: [], description: '', active: false, order: milestones.length + 1 }
     );
     setIsDialogOpen(true);
@@ -104,10 +104,13 @@ function AdminDashboard() {
       
       // Handle array conversions for text inputs
       if (activeTab === 'projects' && typeof data.technologies === 'string') {
-        data.technologies = data.technologies.split(',').map((s: string) => s.trim());
+        data.technologies = data.technologies.split(',').map((s: string) => s.trim()).filter(Boolean);
+      }
+      if (activeTab === 'projects' && typeof data.features === 'string') {
+        data.features = data.features.split('\n').map((s: string) => s.trim()).filter(Boolean);
       }
       if (activeTab === 'journey' && typeof data.skills === 'string') {
-        data.skills = data.skills.split(',').map((s: string) => s.trim());
+        data.skills = data.skills.split(',').map((s: string) => s.trim()).filter(Boolean);
       }
 
       if (editingItem.id) {
@@ -222,17 +225,37 @@ function AdminDashboard() {
                       </select>
                     </div>
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Category</label>
-                    <select value={editingItem.category} onChange={e => setEditingItem({...editingItem, category: e.target.value})} className="w-full flex h-9 rounded-md border border-input bg-white/5 px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
-                      <option value="Web Foundations">Web Foundations</option>
-                      <option value="Advanced Projects">Advanced Projects</option>
-                      <option value="AI & Real-World Systems">AI & Real-World Systems</option>
-                    </select>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Category</label>
+                      <Input value={editingItem.category || ''} onChange={e => setEditingItem({...editingItem, category: e.target.value})} className="bg-white/5 border-white/10" placeholder="AI / Healthcare / Supply Chain" required />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Role</label>
+                      <Input value={editingItem.role || ''} onChange={e => setEditingItem({...editingItem, role: e.target.value})} className="bg-white/5 border-white/10" placeholder="To confirm" />
+                    </div>
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Description</label>
+                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Short Description</label>
                     <Textarea value={editingItem.description} onChange={e => setEditingItem({...editingItem, description: e.target.value})} className="bg-white/5 border-white/10" required />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Full Description</label>
+                    <Textarea value={editingItem.longDescription || ''} onChange={e => setEditingItem({...editingItem, longDescription: e.target.value})} className="bg-white/5 border-white/10" />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Problem</label>
+                      <Textarea value={editingItem.problem || ''} onChange={e => setEditingItem({...editingItem, problem: e.target.value})} className="bg-white/5 border-white/10" />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Solution</label>
+                      <Textarea value={editingItem.solution || ''} onChange={e => setEditingItem({...editingItem, solution: e.target.value})} className="bg-white/5 border-white/10" />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Features (one per line)</label>
+                    <Textarea value={Array.isArray(editingItem.features) ? editingItem.features.join('\n') : (editingItem.features || '')} onChange={e => setEditingItem({...editingItem, features: e.target.value})} className="bg-white/5 border-white/10" />
                   </div>
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Technologies (comma separated)</label>

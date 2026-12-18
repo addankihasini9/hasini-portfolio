@@ -180,10 +180,15 @@
 }
 
 .hero-image-shade {
-  background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 94%, transparent) 27%, color-mix(in oklab, var(--background) 40%, transparent) 59%, transparent 100%), linear-gradient(0deg, var(--background) 0%, transparent 28%);
+  background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 96%, transparent) 30%, color-mix(in oklab, var(--background) 48%, transparent) 62%, transparent 100%), linear-gradient(0deg, var(--background) 0%, transparent 30%);
+}
+@media (max-width: 1023px) {
+  .hero-image-shade {
+    background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 96%, transparent) 42%, color-mix(in oklab, var(--background) 62%, transparent) 72%, color-mix(in oklab, var(--background) 18%, transparent) 100%), linear-gradient(0deg, var(--background) 0%, transparent 35%);
+  }
 }
 @media (max-width: 767px) {
   .hero-image-shade {
-    background: linear-gradient(0deg, var(--background) 7%, color-mix(in oklab, var(--background) 92%, transparent) 25%, color-mix(in oklab, var(--background) 15%, transparent) 62%, transparent 100%);
+    background: linear-gradient(0deg, var(--background) 10%, color-mix(in oklab, var(--background) 94%, transparent) 34%, color-mix(in oklab, var(--background) 42%, transparent) 68%, transparent 100%);
   }
 }
