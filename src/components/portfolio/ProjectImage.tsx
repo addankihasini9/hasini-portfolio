@@ -59,9 +59,16 @@ export const ProjectImage: React.FC<ProjectImageProps> = ({
   // Base URL for the image
   const defaultSrc = getResponsiveSrc(800);
   
-  // Generate srcset for responsive images (Cloudinary handles the resizing)
-  const srcSet = src && !isSpecialAI && !src.startsWith('http') 
-    ? [400, 800, 1200].map(w => `${getOptimizedCloudinaryUrl(src, w)} ${w}w`).join(', ')
+  // Generate srcset for responsive images (Cloudinary public IDs only)
+  const isCloudinaryId =
+    Boolean(src) &&
+    !isSpecialAI &&
+    !src!.startsWith('http') &&
+    !src!.startsWith('/') &&
+    !src!.startsWith('data:') &&
+    !src!.startsWith('blob:');
+  const srcSet = isCloudinaryId
+    ? [400, 800, 1200].map(w => `${getOptimizedCloudinaryUrl(src!, w)} ${w}w`).join(', ')
     : undefined;
 
   return (

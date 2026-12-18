@@ -37,6 +37,11 @@ export const getOptimizedCloudinaryUrl = (source: string, width = 800) => {
     return source;
   }
   
+  // Local static assets or data URLs should be returned as-is
+  if (source.startsWith('/') || source.startsWith('data:') || source.startsWith('blob:')) {
+    return source;
+  }
+
   // If it's just a public ID or a path
   if (!source.startsWith('http')) {
     // Standardize: ensure no version prefix if it's just a raw ID, 

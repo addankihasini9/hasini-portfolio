@@ -50,7 +50,7 @@ export const projects: Project[] = [
     ],
     technologies: ['React 19', 'TypeScript', 'Vite', 'TanStack Start', 'Tailwind CSS 4', 'Recharts', 'Lucide React', 'Vitest'],
     role: 'To confirm',
-    image: undefined, // Screenshot to confirm (supply 16:10 capture of live app)
+    image: '/screenshots/medsupply-early-warning.png',
     liveUrl: 'https://medstock-early-warning.vercel.app/',
     githubUrl: 'To confirm',
     featured: true,
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     ],
     technologies: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Tailwind CSS', 'Recharts', 'Three.js', 'Firebase'],
     role: 'To confirm',
-    image: undefined, // Screenshot to confirm (supply 16:10 capture of live app)
+    image: '/screenshots/campus-air-quality.png',
     liveUrl: 'https://air.kietscl.tech/',
     githubUrl: 'https://github.com/HASINIAASHRITHA/air-quality-monitor',
     featured: true,
@@ -132,7 +132,7 @@ export const projects: Project[] = [
     ],
     technologies: ['React', 'Vite', 'JavaScript', 'CSS'],
     role: 'To confirm',
-    image: undefined, // Screenshot to confirm (supply 16:10 capture of live app)
+    image: '/screenshots/wadhwani.png',
     liveUrl: 'https://wadhwani-zeta.vercel.app/',
     githubUrl: 'https://github.com/addankihasini9/wadhwani',
     order: 10
