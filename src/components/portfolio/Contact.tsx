@@ -129,7 +129,7 @@ export const Contact = () => {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <div>
               <p className="text-xs font-bold text-primary uppercase tracking-[0.25em] mb-4">
-                05 <span className="text-accent">/</span> CONTACT
+                06 <span className="text-accent">/</span> CONTACT
               </p>
               <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-medium mb-6 tracking-tight leading-[1.08]">
                 Have an idea? <br />

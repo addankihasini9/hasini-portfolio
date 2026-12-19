@@ -38,7 +38,11 @@ export const Hero = () => {
           <h1 className="font-display text-[clamp(3rem,6.6vw,7.5rem)] leading-[.98] font-medium text-foreground">
             Hasini<br />Addanki<span className="text-accent">.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground md:mt-8 md:text-xl">
+          <p className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary md:mt-6 md:text-base">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+            Part-time AI Software Engineer at Dream Team Services
+          </p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground md:mt-6 md:text-xl">
             I turn ideas into intelligent, useful products — across AI, data science, and the web.
           </p>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">

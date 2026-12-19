@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { milestones as staticMilestones } from '@/data/portfolio';
 import { useMilestones, useProjects } from '@/lib/projects';
 
 const focusAreas = ['AI', 'Machine Learning', 'Data Science', 'Intelligent Systems'];
@@ -7,8 +8,13 @@ export const About = () => {
   const { projects } = useProjects();
   const { milestones } = useMilestones();
 
+  const timelineMilestones = [
+    ...milestones,
+    ...staticMilestones.filter((item) => !milestones.some((m) => m.id === item.id)),
+  ].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+
   const totalProjects = projects.length;
-  const yearsOfGrowth = milestones.length || 3;
+  const yearsOfGrowth = timelineMilestones.filter((m) => m.id.startsWith('year-')).length || 3;
 
   return (
     <section id="about" className="py-20 md:py-24 relative overflow-x-clip border-y border-border bg-surface-alt scroll-mt-20">
@@ -23,7 +29,7 @@ export const About = () => {
             className="lg:col-span-7"
           >
             <p className="text-xs font-semibold text-primary uppercase tracking-[0.25em] mb-4">
-              03 <span className="text-accent">/</span> ABOUT ME
+              04 <span className="text-accent">/</span> ABOUT ME
             </p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-medium tracking-tight mb-8 leading-[1.08]">
               Bridging Human Intuition with <span className="text-primary italic">Artificial Intelligence.</span>
@@ -129,8 +135,8 @@ export const About = () => {
             </h3>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {milestones.map((m, idx) => (
+          <div className="grid gap-6 md:grid-cols-2">
+            {timelineMilestones.map((m, idx) => (
               <motion.div
                 key={m.id}
                 initial={{ opacity: 0, y: 18 }}

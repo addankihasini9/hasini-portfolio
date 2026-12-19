@@ -5,6 +5,7 @@ import { Navbar } from '@/components/portfolio/Navbar';
 import { Hero } from '@/components/portfolio/Hero';
 import { Intro } from '@/components/portfolio/Intro';
 import { Projects } from '@/components/portfolio/Projects';
+import { Experience } from '@/components/portfolio/Experience';
 import { About } from '@/components/portfolio/About';
 import { Skills } from '@/components/portfolio/Skills';
 import { Contact } from '@/components/portfolio/Contact';
@@ -35,6 +36,7 @@ function PortfolioIndex() {
           <Hero />
           <Intro />
           <Projects />
+          <Experience />
           <About />
           <Skills />
           <Contact />

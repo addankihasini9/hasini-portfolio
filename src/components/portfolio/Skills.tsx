@@ -38,7 +38,7 @@ export const Skills = () => (
         className="mb-10 max-w-2xl"
       >
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-          04 <span className="text-accent">/</span> SKILLS
+          05 <span className="text-accent">/</span> SKILLS
         </p>
         <h2 className="font-display text-3xl sm:text-4xl md:text-5xl">Tools I use to build.</h2>
       </motion.div>

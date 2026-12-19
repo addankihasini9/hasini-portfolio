@@ -30,6 +30,24 @@ export interface Milestone {
   order?: number;
 }
 
+export interface WorkSample {
+  label: string;
+  url: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  employmentType: string;
+  workMode: string;
+  dates: string;
+  summary: string[];
+  responsibilities: string[];
+  skills: string[];
+  workSamples?: WorkSample[];
+}
+
 
 export const projects: Project[] = [
   // 3rd Year - Selected Projects (#1 & #2)
@@ -308,6 +326,55 @@ export const milestones: Milestone[] = [
     description: 'Leading technical teams and specializing in AI-driven IoT systems and smart manufacturing assistants.',
     active: true,
     order: 3
+  },
+  {
+    id: 'dts-associate-ai-engineer',
+    year: 'JAN 2026 — PRESENT',
+    title: 'Associate AI Software Engineer · Dream Team Services (DTS)',
+    skills: [
+      'AI Video Generation',
+      'AI Tools',
+      'AI-Assisted Web Development',
+      'Website Development',
+      'Creative Content Generation',
+      'Digital Solutions',
+    ],
+    description:
+      'Part-Time, Remote. Started working with Dream Team Services during my first year of B.Tech and later received an opportunity to join the team through a paid internship during my second year.',
+    active: true,
+    order: 4
+  },
+];
+
+export const experiences: ExperienceItem[] = [
+  {
+    id: 'dream-team-services',
+    role: 'Associate AI Software Engineer',
+    company: 'Dream Team Services (DTS)',
+    employmentType: 'Part-Time',
+    workMode: 'Remote',
+    dates: 'January 2026 – Present',
+    summary: [
+      'Started working with Dream Team Services during my first year of B.Tech and later received an opportunity to join the team through a paid internship during my second year.',
+      'During my time with DTS, I have worked on AI-powered creative content and web development, exploring and applying different AI tools to build digital solutions.',
+    ],
+    responsibilities: [
+      'Created AI-generated promotional videos and visual content for different business requirements.',
+      'Worked on website development using AI-assisted development tools.',
+      'Explored and experimented with various AI tools for content creation, design, and software development.',
+      'Gained practical experience in AI-assisted workflows and modern web development approaches.',
+      'Worked on understanding client requirements and converting ideas into digital solutions.',
+    ],
+    skills: [
+      'AI Video Generation',
+      'AI Tools',
+      'AI-Assisted Web Development',
+      'Website Development',
+      'Creative Content Generation',
+      'Digital Solutions',
+    ],
+    // Add { label: 'Sample Title', url: 'https://...' } items here when ready to display work samples.
+    workSamples: [],
   },
 ];
 

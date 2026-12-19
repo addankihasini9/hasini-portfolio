@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 const navItems = [
   { name: 'Intro', href: '#home' },
   { name: 'Projects', href: '#projects' },
+  { name: 'Experience', href: '#experience' },
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
   { name: 'Contact', href: '#contact' },
@@ -20,7 +21,7 @@ export const Navbar = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
       
-      const sections = ['home', 'projects', 'about', 'skills', 'contact'];
+      const sections = ['home', 'projects', 'experience', 'about', 'skills', 'contact'];
       let currentSection = 'home';
       
       for (const section of sections) {
